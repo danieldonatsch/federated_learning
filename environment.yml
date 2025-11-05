@@ -1,0 +1,14 @@
+name: federated_learning
+
+channels:
+  - defaults
+  - conda-forge
+  - pytorch
+
+dependencies:
+  - python=3.12
+  - matplotlib
+  - numpy
+  - pytorch
+  - torchvision
+  - tqdm
