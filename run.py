@@ -1,4 +1,6 @@
 import argparse
+import json
+import os
 import torch
 import torch.optim as optim
 from torch.optim.lr_scheduler import StepLR
@@ -76,7 +78,6 @@ def create_nodes(data_loaders: list):
     """
     device = get_device()
     nodes = []
-    print("Learning rates:", args.lr)
     for i, data_loader in enumerate(data_loaders):
         model = get_model()
         optimizer = optim.Adadelta(model.parameters(), lr=args.lr)
@@ -114,6 +115,9 @@ def main() -> None:
         node_weights=node_weights,
         device=get_device()
     )
+
+    with open(os.path.join('centralized_results', 'test_result_centralized_approach.json'), 'r') as of:
+        server.test_results = json.load(of)
 
     server.run_training(args.rounds, args.epochs, args.log_interval, args.dry_run)
     #server.train_one_after_the_other(args.rounds, args.epochs, args.log_interval, args.dry_run)
